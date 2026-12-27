@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>Rtorrent-16</Name>
+  <Repository>silasmariusz/rtorrent16:latest</Repository>
+  <Registry>https://hub.docker.com/r/silasmariusz/rtorrent16</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://forum.qnap.net.pl/threads/rtorrent-16.46255/</Support>
+  <Project>https://nasutils.net/rtorrent16.html</Project>
+  <License>Freeware</License>
+  <Overview>Rtorrent 16 downloads and seeds torrents on your server and files finished films, series and music in a media library. You add a magnet link or a .torrent file in the web panel, on a computer or a phone.
+
+The same container has a search of public sources and private trackers, Soulseek (slskd) for music, and TuneThatHue, which changes Philips Hue lights in time with music.
+
+First sign-in: user rtorrent, password admin. Change the password on the Security page of the panel.
+
+The container needs a 64-bit Intel or AMD processor. The image takes about 1.2 GB and the settings folder about 1.3 GB.</Overview>
+  <Category>Downloaders: MediaApp:Music</Category>
+  <ExtraSearchTerms>torrent bittorrent rtorrent magnet seeding slskd soulseek hue</ExtraSearchTerms>
+  <WebUI>http://[IP]:[PORT:6019]/</WebUI>
+  <Icon>https://raw.githubusercontent.com/silasmariusz/unraid-templates/main/icon.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/silasmariusz/unraid-templates/main/screenshots/quick-access.jpg</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/silasmariusz/unraid-templates/main/screenshots/launcher.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/silasmariusz/unraid-templates/main/screenshots/seeding.jpg</Screenshot>
+  <Config Name="Settings" Target="/config" Default="/mnt/user/appdata/rtorrent16" Mode="rw" Description="Programs, settings and the torrent list. About 1.3 GB." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Downloads" Target="/share/Rdownload" Default="" Mode="rw" Description="Folder for downloads and the media library, for example /mnt/user/downloads. Rtorrent 16 makes a folder rtorrent16 in it." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Panel" Target="6019" Default="6019" Mode="tcp" Description="Port of the Rtorrent 16 web panel." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Soulseek page" Target="5030" Default="5030" Mode="tcp" Description="Port of the Soulseek (slskd) page." Type="Port" Display="always" Required="false" Mask="false"/>
+  <Config Name="TuneThatHue page" Target="58091" Default="58091" Mode="tcp" Description="Port of the TuneThatHue page." Type="Port" Display="always" Required="false" Mask="false"/>
+  <Config Name="Torrents TCP" Target="50000" Default="50000" Mode="tcp" Description="Incoming torrent connections. Keep 50000 here and forward the port in your router." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Torrents UDP" Target="50000" Default="50000" Mode="udp" Description="Incoming torrent connections over UDP. Keep 50000 here and forward the port in your router." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="DHT" Target="6891" Default="6891" Mode="udp" Description="DHT, which finds peers without a tracker. Forward the port in your router." Type="Port" Display="always" Required="false" Mask="false"/>
+  <Config Name="Soulseek transfers" Target="50300" Default="50300" Mode="tcp" Description="Incoming Soulseek connections. Forward the port in your router if you use Soulseek." Type="Port" Display="always" Required="false" Mask="false"/>
+</Container>
