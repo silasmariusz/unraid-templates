@@ -10,6 +10,10 @@ Rtorrent 16 downloads and seeds torrents on your server and files finished films
 | `ca_profile.xml` | the author's profile for Community Apps |
 | `icon.png`, `screenshots/` | the pictures of the listing |
 
+## First sign-in
+
+Open the panel from the container's menu (**WebUI**). Sign in as `rtorrent` with the password `admin`, then set your own password on the **Security** page.
+
 ## Help
 
 Ask questions about the template and the program in the [Rtorrent 16 thread](https://forum.qnap.net.pl/threads/rtorrent-16.46255/).
